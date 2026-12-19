@@ -79,7 +79,7 @@ namespace katas.AOC2026.Day3
                 ['#','.','#','#','.'],
                 ['.','.','.','.','.']
             ];
-            
+
             var map2_1 = ToSquareMatrix(@"#..#.##..##.#..#");
             var map2_2 = ToSquareMatrix(@"#...#.......#.#.....#.#.#");
             var map2_3 = ToSquareMatrix(@"#...#...........#...#.......#...#...........#...#");
@@ -130,6 +130,35 @@ namespace katas.AOC2026.Day3
             var forrest = ToSquareMatrix(_largeForrest);
 
             Assert.That(Day3.FoggyForrest(forrest), Is.EqualTo(352));
+            Assert.That(Day3.FoggyForrest(forrest, true), Is.EqualTo(1794));
+        }
+
+        [TestCase]
+        public void WhetherFoggyForrestCanParseTiltedSquare()
+        {
+
+            char[][] map1_0 =
+            [
+                ['#','.','.','.','#'],
+                ['.','.','.','.','.'],
+                ['.','.','.','.','.'],
+                ['.','.','.','.','.'],
+                ['#','.','.','.','#']
+            ];
+            var map1_1 = ToSquareMatrix(@".#.......#.....#.......#.");
+            var map1_2 = ToSquareMatrix(@"..#.......#...#.......#..");
+            var map1_3 = ToSquareMatrix(@"....#.........#...................#.........#....");
+            var map5 = ToSquareMatrix(@"#.###.##.###.##.#.#..##.#");
+            var map196 = ToSquareMatrix(@"#################################################");
+
+
+            Assert.That(Day3.FoggyForrest(map1_0, true), Is.EqualTo(1));
+            Assert.That(Day3.FoggyForrest(map1_1, true), Is.EqualTo(1));
+            Assert.That(Day3.FoggyForrest(map1_2, true), Is.EqualTo(1));
+            Assert.That(Day3.FoggyForrest(map1_3, true), Is.EqualTo(1));
+            Assert.That(Day3.FoggyForrest(map1_3, true), Is.EqualTo(1));
+            Assert.That(Day3.FoggyForrest(map5, true), Is.EqualTo(5));
+            Assert.That(Day3.FoggyForrest(map196, true), Is.EqualTo(196));
         }
 
         static char[][] ToSquareMatrix(string s, char pad = ' ')
